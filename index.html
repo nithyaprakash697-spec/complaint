@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Civic Complaint System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-row">
+        <h1>Smart Civic Complaint System</h1>
+        <div id="session-info" class="session-info"></div>
+      </div>
+    </header>
+
+    <main class="container main-layout">
+      <section class="panel auth-panel">
+        <h2>Login / Signup</h2>
+        <p class="muted">
+          Demo admin account: <code>admin</code> / <code>admin123</code>
+        </p>
+        <form id="auth-form" class="form-grid">
+          <label>
+            Username
+            <input id="auth-username" type="text" required />
+          </label>
+          <label>
+            Password
+            <input id="auth-password" type="password" required />
+          </label>
+          <div class="row">
+            <button type="button" id="login-btn" class="btn btn-primary">Login</button>
+            <button type="button" id="signup-btn" class="btn btn-secondary">Signup</button>
+            <button type="button" id="logout-btn" class="btn btn-ghost hidden">Logout</button>
+          </div>
+        </form>
+        <p id="auth-message" class="feedback" aria-live="polite"></p>
+      </section>
+
+      <section class="panel composer-panel">
+        <h2>Post a Complaint</h2>
+        <form id="complaint-form" class="form-grid">
+          <label>
+            Title
+            <input id="complaint-title" type="text" maxlength="100" required />
+          </label>
+          <label>
+            Category
+            <select id="complaint-category" required>
+              <option value="">Select category</option>
+              <option value="Road">Road</option>
+              <option value="Garbage">Garbage</option>
+              <option value="Water">Water</option>
+              <option value="Electricity">Electricity</option>
+              <option value="Sewage">Sewage</option>
+              <option value="Public Safety">Public Safety</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            Location
+            <input id="complaint-location" type="text" maxlength="140" required />
+          </label>
+          <label>
+            Image
+            <input id="complaint-image" type="file" accept="image/*" />
+          </label>
+          <label class="full-width">
+            Description
+            <textarea id="complaint-description" rows="4" maxlength="600" required></textarea>
+          </label>
+          <div class="row">
+            <button type="submit" class="btn btn-primary">Submit Complaint</button>
+          </div>
+        </form>
+        <p id="complaint-message" class="feedback" aria-live="polite"></p>
+      </section>
+
+      <section class="panel feed-panel">
+        <div class="feed-header">
+          <h2>Complaint Feed</h2>
+          <p class="muted">Sorted by priority (upvotes + recency).</p>
+        </div>
+        <div id="complaints-feed" class="feed-grid"></div>
+      </section>
+
+      <section id="admin-panel" class="panel admin-panel hidden">
+        <h2>Admin Dashboard</h2>
+        <p class="muted">Update status or remove inappropriate complaints.</p>
+        <div id="admin-list" class="admin-list"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
